@@ -11,6 +11,7 @@ export async function POST(request) {
                 },
             });
          }
+
          // Here you would typically save the account to your database
          await db.execute('INSERT INTO accounts (acc_name, user_email) VALUES (?, ?)', [accountName, email]);
          // For demonstration, we'll just return a success message

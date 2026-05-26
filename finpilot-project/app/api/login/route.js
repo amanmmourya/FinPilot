@@ -13,7 +13,7 @@ export async function POST(request) {
       const [row] = await db.execute('SELECT * FROM users WHERE email = ?', [email]);
       if (row) {
         const isPasswordValid = await bcrypt.compare(password, row[0].password);
-        if (isPasswordValid) {
+        if (!isPasswordValid) {
           return new Response(JSON.stringify({ error: 'Invalid credentials' }), {
             status: 400,
             headers: { 'Content-Type': 'application/json' },
