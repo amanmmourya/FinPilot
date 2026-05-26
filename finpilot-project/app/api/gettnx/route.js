@@ -5,7 +5,8 @@ import { cookies } from 'next/headers';
 
 export async function POST(request) {
     const { email } = await request.json();
-    const token = cookies().get('accessToken');
+    const cookieStore = await cookies();
+    const token = cookieStore.get('accessToken');
     console.log('Received token:', token.value);
     if (!token) {
         console.error('No token found in cookies');
